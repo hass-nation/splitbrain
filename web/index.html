@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>splitbrain: break Raft by being the network</title>
+    <meta name="description" content="A puzzle about distributed consensus. You choose which messages arrive, and when. Break Raft in as few moves as possible." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M1 12h14' stroke='%23172b4d' stroke-width='2'/><path d='M4 4l8 8' stroke='%23d6246e' stroke-width='2'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>You are the network</h1>
+      <p>
+        These servers run Raft, the algorithm that keeps databases like etcd and CockroachDB consistent.
+        Each tab below sabotages one of its rules. Choose which messages arrive and when, and make the servers contradict each other.
+      </p>
+    </header>
+    <main>
+      <nav id="levels" aria-label="Sabotage"></nav>
+      <section id="brief" aria-live="polite"></section>
+      <section id="result" aria-live="assertive"></section>
+      <div id="diagram" tabindex="0" role="img" aria-label="Timeline of messages between nodes"></div>
+      <div id="tools"></div>
+      <div id="nodes"></div>
+    </main>
+    <footer>
+      <p>
+        Lost messages need no button: just never deliver them.
+        <a href="https://github.com/hass-nation/splitbrain">Source and how it works</a>.
+        <a href="https://raft.github.io/raft.pdf">The Raft paper</a>.
+      </p>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
