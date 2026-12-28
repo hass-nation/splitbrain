@@ -1,0 +1,24 @@
+{
+  "name": "splitbrain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "You are the network. Break Raft in as few moves as possible.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "fuzz": "node scripts/fuzz.ts",
+    "prove": "node --max-old-space-size=8192 scripts/prove.ts",
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/build.ts --serve"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9"
+  }
+}
